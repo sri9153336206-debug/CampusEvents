@@ -27,7 +27,7 @@ app.use(express.json());
 app.get('/', (req, res) => {
   res.json({
     success: true,
-    message: 'Threadly E-Commerce API is running!'
+    message: 'College Events & Management System API is running!'
   });
 });
 
