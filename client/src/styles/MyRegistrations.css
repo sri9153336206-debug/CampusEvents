@@ -1,0 +1,28 @@
+.my-regs-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.my-regs-header h1 {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+}
+
+.my-regs-header p {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.my-reg-link {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.my-reg-link:hover {
+  text-decoration: underline;
+}
+
+.my-reg-muted {
+  color: var(--color-text-muted);
+}

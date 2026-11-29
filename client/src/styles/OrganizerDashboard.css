@@ -1,0 +1,33 @@
+.org-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.org-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.org-header h1 {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+}
+
+.org-header p {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.org-event-title {
+  font-weight: 600;
+}
+
+.org-actions {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}

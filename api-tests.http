@@ -1,0 +1,69 @@
+@baseUrl = http://localhost:5000/api
+@token = REPLACE_WITH_JWT_TOKEN
+
+### Health Check
+GET {{baseUrl}}/health
+
+### Register Student
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test Student",
+  "email": "teststudent@college.edu",
+  "password": "password123"
+}
+
+### Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "student@college.edu",
+  "password": "password123"
+}
+
+### Get Current User
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}
+
+### List Upcoming Events
+GET {{baseUrl}}/events?type=upcoming&page=1&limit=9
+
+### Search Events by Title & Category
+GET {{baseUrl}}/events?search=Blockchain&category=Technology
+
+### Create Event (Organizer/Admin)
+POST {{baseUrl}}/events
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Cloud Native Workshop",
+  "description": "Hands-on Docker and Kubernetes session.",
+  "category": "Technology",
+  "venue": "Lab 101",
+  "date": "2027-03-15T10:00:00.000Z",
+  "registrationDeadline": "2027-03-10T23:59:00.000Z",
+  "maxCapacity": 60
+}
+
+### Register for Event (Student)
+POST {{baseUrl}}/events/REPLACE_EVENT_ID/register
+Authorization: Bearer {{token}}
+
+### View My Registrations (Student)
+GET {{baseUrl}}/registrations/my
+Authorization: Bearer {{token}}
+
+### Cancel Registration (Student)
+DELETE {{baseUrl}}/registrations/REPLACE_REGISTRATION_ID
+Authorization: Bearer {{token}}
+
+### View Event Registrations (Organizer/Admin)
+GET {{baseUrl}}/events/REPLACE_EVENT_ID/registrations?search=
+Authorization: Bearer {{token}}
+
+### Cancel Event (Organizer/Admin)
+PUT {{baseUrl}}/events/REPLACE_EVENT_ID/cancel
+Authorization: Bearer {{token}}
